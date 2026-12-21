@@ -1,0 +1,9 @@
+---
+repository: metal-stack/nftables-exporter
+version: 0.5.2
+patches:
+  - make.patch
+env:
+  BINARY: nftables_exporter
+files:
+  - LICENSE

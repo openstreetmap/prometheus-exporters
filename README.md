@@ -21,6 +21,7 @@ Prometheus exporters used on OpenStreetMap servers, stored here for ease of depl
 | memcached | https://github.com/prometheus/memcached_exporter |
 | modtile | N/A |
 | mysqld | https://github.com/prometheus/mysqld_exporter |
+| nftables | https://github.com/metal-stack/nftables-exporter |
 | nginx | https://github.com/nginxinc/nginx-prometheus-exporter |
 | node | https://github.com/prometheus/node_exporter |
 | nominatim | N/A |

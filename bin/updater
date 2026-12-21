@@ -54,12 +54,17 @@ Dir.glob("#{gitdir}/exporters/*/metadata.yml").each do |metadatafile|
     env = metadata["env"] || {}
     executable = metadata["executable"] || "#{name}_exporter"
     files = metadata["files"] || []
+    patches = metadata["patches"] || []
 
     url = "https://github.com/#{repository}.git"
     dir = "#{gitdir}/exporters/#{name}"
 
     git.checkout(branch, :start_point => "main", :new_branch => true)
 
+    patches.each do |patch|
+      system("patch", "-p1", "-N", patch)
+    end
+    
     git.rm("#{dir}/#{name}_exporter") if File.exist?("#{dir}/#{name}_exporter")
 
     Dir.mktmpdir("prometheus") do |tmpdir|
@@ -73,6 +78,12 @@ Dir.glob("#{gitdir}/exporters/*/metadata.yml").each do |metadatafile|
       Git.clone(url, "#{tmpdir}/#{name}", :branch => latest_release[:tag_name], :depth => 1)
 
       Dir.chdir("#{tmpdir}/#{name}") do
+        puts "Patch..."
+
+        patches.each do |patch|
+          system("patch", "-p1", "-N", "#{dir}/#{patch}")
+        end
+    
         puts "Setup..."
 
         system(env, setup, :exception => true) if setup
